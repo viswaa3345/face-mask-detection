@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Face Mask Detection | Deep Learning</title>
+		<meta
+			name="description"
+			content="Upload image or use webcam for browser-based face mask detection using TensorFlow.js."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="bg-orb orb-a"></div>
+		<div class="bg-orb orb-b"></div>
+
+		<header class="site-header">
+			<div class="brand">MaskVision</div>
+			<nav>
+				<a href="#overview">Overview</a>
+				<a href="#pipeline">Pipeline</a>
+				<a href="#detector">Detector</a>
+			</nav>
+		</header>
+
+		<main>
+			<section id="hero" class="hero reveal">
+				<p class="kicker">Deep Learning Project</p>
+				<h1>Face Mask Detection</h1>
+				<p class="hero-text">
+					Classify whether a person is wearing a mask from uploaded photos or
+					live webcam frames directly in the browser.
+				</p>
+				<div class="hero-chips">
+					<span>Upload Image</span>
+					<span>Live Webcam</span>
+					<span>Browser Inference</span>
+				</div>
+			</section>
+
+			<section id="overview" class="grid reveal">
+				<article class="card">
+					<h2>Problem</h2>
+					<p>
+						Manual monitoring is slow and inconsistent in high-traffic areas.
+						Automated detection helps scale safety checks.
+					</p>
+				</article>
+				<article class="card">
+					<h2>Approach</h2>
+					<p>
+						Use BlazeFace to localize faces, then run your trained mask model
+						on each face crop.
+					</p>
+				</article>
+				<article class="card">
+					<h2>Output</h2>
+					<p>
+						Bounding boxes, class labels, and confidence scores for all
+						detected faces.
+					</p>
+				</article>
+			</section>
+
+			<section id="pipeline" class="pipeline reveal">
+				<h2>Pipeline</h2>
+				<div class="steps">
+					<div class="step">
+						<span>01</span>
+						<h3>Face Detection</h3>
+						<p>Locate face regions in frame.</p>
+					</div>
+					<div class="step">
+						<span>02</span>
+						<h3>Crop + Resize</h3>
+						<p>Prepare 224x224 face tensor.</p>
+					</div>
+					<div class="step">
+						<span>03</span>
+						<h3>Mask Classifier</h3>
+						<p>Predict class scores.</p>
+					</div>
+					<div class="step">
+						<span>04</span>
+						<h3>Overlay Results</h3>
+						<p>Draw labels and confidence.</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="detector" class="demo reveal">
+				<div class="demo-card">
+					<h2>Live Mask Detector</h2>
+					<p>
+						Load your model, then use upload or webcam to detect mask usage.
+					</p>
+
+					<p id="modelStatus" class="status-pill">Loading models...</p>
+
+					<div class="control-row">
+						<label class="upload-btn" for="modelFiles">Choose Model Files</label>
+						<input
+							id="modelFiles"
+							type="file"
+							accept=".json,.bin"
+							multiple
+							aria-label="Choose TensorFlow.js model files"
+						/>
+						<button id="loadModelFiles" class="scenario-btn" type="button">
+							Load Selected Model
+						</button>
+					</div>
+
+					<div class="control-row">
+						<label class="upload-btn" for="imageUpload">Upload Image</label>
+						<input
+							id="imageUpload"
+							type="file"
+							accept="image/*"
+							aria-label="Upload image for mask detection"
+						/>
+						<button id="startWebcam" class="scenario-btn" type="button">
+							Start Webcam
+						</button>
+						<button id="stopWebcam" class="scenario-btn" type="button">
+							Stop Webcam
+						</button>
+					</div>
+
+					<div class="detector-view">
+						<video id="webcam" autoplay playsinline muted></video>
+						<img id="uploadedImage" alt="Uploaded preview" />
+						<canvas id="overlay"></canvas>
+					</div>
+
+					<div class="prediction">
+						<p class="prediction-label">Detection Results</p>
+						<p id="predictionText" class="prediction-text">No detection yet</p>
+						<p id="confidenceText" class="confidence">Confidence: -</p>
+						<ul id="resultList" class="result-list"></ul>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<p>Face Mask Detection Project | Deep Learning Static Web Page</p>
+			<a class="footer-link" href="#hero">Back to Top</a>
+		</footer>
+
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.1.0/dist/blazeface.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
